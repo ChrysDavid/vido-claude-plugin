@@ -66,7 +66,7 @@ Détails et mise à jour : [docs/installation.md](docs/installation.md).
 | `/vido:mise-en-prod` | Liste de vérification avant déploiement et stores |
 | `/vido:bilan` | Relit les conversations et ajoute ce que j'ai dû répéter aux consignes |
 
-Skills chargés automatiquement selon la tâche : `memoire`, `verification`, `correction`, `qualite`, `sous-agents`, `django`, `nestjs`, `flutter`, `web`.
+Skills chargés automatiquement selon la tâche : `memoire`, `verification`, `correction`, `qualite`, `sous-agents`, `orchestre` (multi-quotas : Antigravity, Codex, Gemini CLI, sous-agents Claude), `django`, `nestjs`, `flutter`, `web`.
 
 ## 🗂️ Structure
 
