@@ -5,6 +5,7 @@ description: Équipe de développement complète (chef de projet + développeurs
 # sous-agents — équipe de dev
 
 Jamais par défaut : seulement quand le propriétaire le demande dans la conversation. Sinon, faire la tâche soi-même.
+Pour répartir sur plusieurs IA et quotas (Antigravity, Codex, Gemini), voir vido:orchestre.
 
 ## Rôles
 - **Chef de projet = toi (la conversation principale).** Tu découpes, tu attribues, tu ne codes pas toi-même sauf l'intégration. Tu testes à la fin et tu relances l'agent concerné sur chaque bug ou anomalie trouvé, jusqu'à ce que tout soit propre et opérationnel.
