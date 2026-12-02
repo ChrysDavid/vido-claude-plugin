@@ -5,7 +5,7 @@
 **Mes règles de travail, ma mémoire projet et mes garde-fous, appliqués par Claude Code dans tous mes projets, sans jamais les répéter.**
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-plugin-D97757?style=flat-square)
-![Version](https://img.shields.io/badge/version-1.0.0-2ea44f?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.2.0-2ea44f?style=flat-square)
 ![Langue](https://img.shields.io/badge/langue-français-0055A4?style=flat-square)
 ![Plateforme](https://img.shields.io/badge/Windows-11-0078D6?style=flat-square)
 
@@ -56,6 +56,24 @@ Puis, dans chaque nouveau projet :
 ```
 
 Détails et mise à jour : [docs/installation.md](docs/installation.md).
+### Autres outils (Antigravity, Codex, Gemini CLI, Cursor)
+
+Une seule source (`RULES.md` + `skills/`), un générateur, un installeur :
+
+```text
+node scripts/install.mjs --dry-run   # voir ce qui serait fait
+node scripts/install.mjs             # installer dans les outils détectés
+```
+
+| Outil | Règles | Commandes | Skills |
+|---|---|---|---|
+| Antigravity (agy, IDE) | bloc dans `~/.gemini/GEMINI.md` | workflows `/vido-<nom>` | `~/.gemini/antigravity*/skills` |
+| Codex CLI | bloc dans `~/.codex/AGENTS.md` | prompts `/vido-<nom>` | `~/.codex/skills` |
+| Gemini CLI | extension `~/.gemini/extensions/vido` | `/vido:<nom>` | via les commandes |
+| Cursor | `adapters/cursor/rules/vido.mdc` (par projet) | `~/.cursor/commands` | - |
+
+Les blocs sont délimités par `<!-- vido:start -->` / `<!-- vido:end -->` et remplacés à chaque réinstallation ; tout fichier modifié est sauvegardé en `.bak-<date>`. Les garde-fous des hooks Claude sont écrits en règles dans chaque outil (non bloquants hors Claude Code). Après modification de `RULES.md` ou d'un skill : `node scripts/build-adapters.mjs` (l'installeur le relance seul).
+
 
 ## 🧰 Commandes
 

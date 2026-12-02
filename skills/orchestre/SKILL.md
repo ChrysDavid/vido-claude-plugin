@@ -1,6 +1,6 @@
 ---
 name: orchestre
-description: Claude Code chef d'orchestre qui répartit le travail sur tous les quotas d'IA disponibles (Antigravity, Codex, Gemini CLI, sous-agents Claude). Seulement quand le propriétaire demande d'utiliser des agents, des équipes ou plusieurs IA.
+description: Chef d'orchestre (Claude Code, Antigravity, Codex ou Gemini CLI) qui répartit le travail sur tous les quotas d'IA disponibles (Antigravity, Codex, Gemini CLI, sous-agents Claude). Seulement quand le propriétaire demande d'utiliser des agents, des équipes ou plusieurs IA.
 ---
 # orchestre — chef d'orchestre multi-quotas
 
@@ -11,6 +11,15 @@ Chercher ce qui est installé (`command -v agy codex gemini claude`) et lire le 
 - `agy` (Antigravity) : `agy models` (modèles), `agy usage` (quota 5 h et hebdo par groupe). Deux groupes séparés : Gemini [Neon, Carbon, Hydrogen, Orchestrator] et Claude/GPT [Claude Opus, Sonnet].
 - `codex` (OpenAI Codex/GPT), `gemini` (Gemini CLI), `claude` (sous-agents via l'outil Agent).
 Ne garder que ce qui existe. Chaque groupe de quota = une équipe séparée.
+
+
+## Selon l'outil hôte (le chef est l'outil dans lequel on est)
+- Claude Code : sous-agents via l'outil Agent + `agy`, `codex exec`, `gemini -p` en CLI.
+- Antigravity (agy ou IDE) : le chef est l'agent Antigravity ; il délègue à ses propres agents/modèles (Neon, Hydrogen…) et lance `codex exec` / `claude -p` en CLI pour les autres quotas.
+- Codex CLI : le chef est Codex ; il délègue via `agy -p`, `gemini -p`, `claude -p` et ses propres sous-tâches.
+- Gemini CLI : le chef est Gemini ; il délègue via `agy -p`, `codex exec`, `claude -p`.
+- Autre outil (Cursor…) : même principe, déléguer aux CLI présents dans le PATH.
+- Règles identiques partout : briefs en fichiers, aucune opération git par les agents, quota lu avant chaque lancement ; ne jamais se déléguer à soi-même le même quota.
 
 ## Équité
 - Tous les quotas disponibles travaillent en même temps, jamais tout sur un seul.
